@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>My planets</title>
+<style>
+       * {
+           box-sizing: border-box;
+       }
+
+
+       body {
+           min-height: 100vh;
+           margin: 0;
+           padding: 48px 24px;
+           font-family: Arial, sans-serif;
+           color: #f5f7ff;
+           text-align: center;
+           background: radial-gradient(circle at top, #243b55, #0b1020 70%);
+       }
+
+
+       h1 {
+           margin: 0 0 24px;
+           font-size: clamp(2rem, 5vw, 3.25rem);
+       }
+
+
+       button {
+           padding: 12px 22px;
+           border: 0;
+           border-radius: 999px;
+           color: #10152b;
+           background: #7dd3fc;
+           font-size: 1rem;
+           font-weight: bold;
+           cursor: pointer;
+           box-shadow: 0 8px 24px rgba(125, 211, 252, 0.25);
+       }
+
+
+       button:hover {
+           background: #bae6fd;
+           transform: translateY(-2px);
+       }
+
+
+       .cards {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+           gap: 20px;
+           max-width: 900px;
+           margin: 32px auto 0;
+       }
+
+
+       .card {
+           min-height: 180px;
+           padding: 28px 20px;
+           border: 1px solid rgba(255, 255, 255, 0.12);
+           border-radius: 18px;
+           background: rgba(255, 255, 255, 0.08);
+           box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+       }
+
+
+       .planet-name {
+           margin-bottom: 16px;
+           color: #fde68a;
+           font-size: 1.5rem;
+           font-weight: bold;
+       }
+
+
+       .planet-fact {
+           color: #dbeafe;
+           line-height: 1.5;
+       }
+   </style>
+
+
+</head>
+<body>
+    <h1>My planet cards</h1>
+    <button onclick="showplanet()">Show planet</button>
+    <div class="cards">
+        <div id="Card1"></div>
+        <div id="Card2"></div>
+        <div id="Card3"></div>
+    </div>
+    <script>
+        class planet{
+            constructor(name,fact){
+                this.name=name
+                this.fact=fact
+            }
+            describe(){
+                return this.name +":" + this.fact
+
+            }
+        }
+        function showplanet(){
+            let p1=new planet("Earth","The only planet with life")
+            let p2=new planet("Mars","Known as the red planet")
+            let p3=new planet("Jupiter","The largest planet")
+
+            document.getElementById("Card1").innerHTML=
+            "<div class='card'><div class='planet-name'>"+p1.name+"</div>"+"<div class='planet-fact'>"+p1.describe()+"</div></div>"
+
+             document.getElementById("Card2").innerHTML=
+            "<div class='card'><div class='planet-name'>"+p2.name+"</div>"+"<div class='planet-fact'>"+p2.describe()+"</div></div>"
+
+             document.getElementById("Card3").innerHTML=
+            "<div class='card'><div class='planet-name'>"+p3.name+"</div>"+"<div class='planet-fact'>"+p3.describe()+"</div></div>"
+        }
+    </script>
+
+    
+</body>
+</html>
